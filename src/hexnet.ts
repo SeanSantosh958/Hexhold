@@ -1,8 +1,8 @@
 import { createClient } from "@supabase/supabase-js";
 
 const env = import.meta.env as Record<string, string | undefined>;
-const url = env.VITE_SUPABASE_URL;
-const key = env.VITE_SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_ANON_KEY;
+const url = env.VITE_SUPABASE_URL || "https://fukpiefuctmptlsfiipx.supabase.co";
+const key = env.VITE_SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_ANON_KEY || "sb_publishable_FqFlFXWpz2_M4IQPxQ_bQw_NnIP3pnF";
 const T = "hex_state";
 
 if (url && key) {
