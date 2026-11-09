@@ -81,11 +81,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
+      { title: "Hexhold" },
+      { name: "description", content: "Hexhold: an online hex-island settlement and trading board game for 2 to 4 players." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:title", content: "Hexhold" },
+      { property: "og:description", content: "Hexhold: an online hex-island settlement and trading board game for 2 to 4 players." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -95,6 +95,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" },
+      { rel: "stylesheet", href: "/hexhold/game.css" },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
@@ -104,6 +107,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+const GAME_MARKUP =
+  '<div class="wrap"><div class="top"><h1>Hexhold</h1><div class="room" id="roomBar"></div></div><div id="view"></div></div><div id="toast" hidden></div>';
+
 function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
@@ -111,8 +117,13 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        {children}
+        <div id="root">{children}</div>
+        <div
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: GAME_MARKUP }}
+        />
         <Scripts />
+        <script src="/hexhold/game.js" defer></script>
       </body>
     </html>
   );
@@ -120,6 +131,9 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useEffect(() => {
+    import("../hexnet");
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
