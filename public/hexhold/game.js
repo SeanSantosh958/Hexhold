@@ -95,7 +95,7 @@ K:"Move the robber and steal a card.",V:"Worth 1 point. Hidden until you win.",R
 K:"⚔",V:"★",R:"≡",P:"+2",M:"ALL"},PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]},newUi=()=>({build:null,panel:null,sel:newSel(),revealed:-1,lname:lsGet("hexhold-name")||"",
 lcolor:null,rollN:null,turnKey:null,dl:0,devSeen:{}});let ui=newUi();const preview={board:newBoard("classic"),pc:{v:{},e:{}},t:{}};preview.t.robber=preview.board.hex.findIndex(e=>"desert"===e.res)
 ;const FX=document.createElement("div");function toast(e){const t=$("#toast");t.textContent=e,t.hidden=!1,clearTimeout(toast.tm),toast.tm=setTimeout(()=>{t.hidden=!0},3200)}function fx(e,t){
-const a=document.createElement("div");a.className="fxitem",a.innerHTML=e,FX.appendChild(a),setTimeout(()=>{try{a.remove()}catch(e){}},t)}function beep(){try{
+const a=document.createElement("div");a.className="fxitem",a.innerHTML=e,FX.isConnected||document.body.appendChild(FX),FX.appendChild(a),setTimeout(()=>{try{a.remove()}catch(e){}},t)}function beep(){try{
 const e=window.AudioContext||window.webkitAudioContext,t=beep.a||(beep.a=new e),a=t.createOscillator(),n=t.createGain();a.frequency.value=660,n.gain.value=.05,a.connect(n),n.connect(t.destination),
 a.start(),a.stop(t.currentTime+.18)}catch(e){}}function ctl(e){return"local"===mode||e>=0&&e===mySeat}function viewSeat(){if("online"===mode)return mySeat
 ;if("discard"===S.t.phase)for(let e=0;e<S.meta.n;e++)if(P(S,e).disc)return e;return S.t.cur}function ser(e){const t={};return KEYS.forEach(a=>{void 0!==e[a]&&(t[a]=JSON.stringify(e[a]))}),t}
