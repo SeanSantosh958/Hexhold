@@ -5,7 +5,9 @@ const url = env.VITE_SUPABASE_URL || "https://fukpiefuctmptlsfiipx.supabase.co";
 const key = env.VITE_SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_ANON_KEY || "sb_publishable_FqFlFXWpz2_M4IQPxQ_bQw_NnIP3pnF";
 const T = "hex_state";
 
-if (url && key) {
+export function initHexNet() {
+  if ((window as any).HexNet) return;
+  if (url && key) {
   const sb: any = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
   let seq = 0;
   let applied = 0;
@@ -75,5 +77,4 @@ if (url && key) {
     },
   };
 }
-
-export {};
+}
