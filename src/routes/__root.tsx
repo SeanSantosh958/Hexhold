@@ -132,7 +132,7 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   useEffect(() => {
-    import("../hexnet");
+    import("../hexnet").then((m) => m.initHexNet());
   }, []);
 
   return (
