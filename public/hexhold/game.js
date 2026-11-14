@@ -638,3 +638,6 @@ onlineState="ready",paintOnline();const e=hashRoom();e&&!mode&&joinRoom(e)}else 
   };
   render();
 })();
+
+/* Hexhold extras 3: redraw if the view is emptied */
+(function () { setInterval(function () { var v = document.querySelector('#view'); if (v && !v.firstChild) render(); }, 250); var _l = leave; leave = function () { _l(); setTimeout(render, 0); setTimeout(render, 150); }; })();
