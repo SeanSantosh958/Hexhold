@@ -14,6 +14,51 @@ export type Database = {
   }
   public: {
     Tables: {
+      hex_claims: {
+        Row: {
+          code: string
+          created_at: string
+          gid: string
+          user_id: string
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          gid: string
+          user_id: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          gid?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      hex_profiles: {
+        Row: {
+          coins: number
+          created_at: string
+          skins: string[]
+          user_id: string
+          wins: number
+        }
+        Insert: {
+          coins?: number
+          created_at?: string
+          skins?: string[]
+          user_id: string
+          wins?: number
+        }
+        Update: {
+          coins?: number
+          created_at?: string
+          skins?: string[]
+          user_id?: string
+          wins?: number
+        }
+        Relationships: []
+      }
       hex_state: {
         Row: {
           code: string
@@ -40,7 +85,9 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      hex_buy_skin: { Args: { p_skin: string }; Returns: Json }
+      hex_claim_win: { Args: { p_code: string }; Returns: Json }
+      hex_profile: { Args: never; Returns: Json }
     }
     Enums: {
       [_ in never]: never
