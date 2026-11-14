@@ -133,6 +133,7 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   useEffect(() => {
     import("../hexnet").then((m) => m.initHexNet());
+    import("../hexauth").then((m) => m.initHexAuth());
   }, []);
 
   return (
