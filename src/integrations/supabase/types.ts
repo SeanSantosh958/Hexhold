@@ -35,10 +35,29 @@ export type Database = {
         }
         Relationships: []
       }
+      hex_friends: {
+        Row: {
+          created_at: string
+          friend_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          friend_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          friend_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       hex_profiles: {
         Row: {
           coins: number
           created_at: string
+          name: string | null
           skins: string[]
           user_id: string
           wins: number
@@ -46,6 +65,7 @@ export type Database = {
         Insert: {
           coins?: number
           created_at?: string
+          name?: string | null
           skins?: string[]
           user_id: string
           wins?: number
@@ -53,6 +73,7 @@ export type Database = {
         Update: {
           coins?: number
           created_at?: string
+          name?: string | null
           skins?: string[]
           user_id?: string
           wins?: number
@@ -85,9 +106,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      hex_add_friend: { Args: { p_id: string }; Returns: Json }
       hex_buy_skin: { Args: { p_skin: string }; Returns: Json }
       hex_claim_win: { Args: { p_code: string }; Returns: Json }
+      hex_friends: { Args: { p_name?: string }; Returns: Json }
       hex_profile: { Args: never; Returns: Json }
+      hex_remove_friend: { Args: { p_id: string }; Returns: Json }
+      hex_wins: { Args: { p_ids: string[] }; Returns: Json }
     }
     Enums: {
       [_ in never]: never
