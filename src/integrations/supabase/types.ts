@@ -21,6 +21,7 @@ export type Database = {
           gid: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -41,6 +42,7 @@ export type Database = {
           friend_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           friend_id: string
@@ -62,6 +64,7 @@ export type Database = {
           user_id: string
           wins: number
         }
+        ComputedFields: never
         Insert: {
           coins?: number
           created_at?: string
@@ -87,6 +90,7 @@ export type Database = {
           updated_at: string
           v: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           k: string
@@ -110,7 +114,7 @@ export type Database = {
       hex_buy_skin: { Args: { p_skin: string }; Returns: Json }
       hex_claim_win: { Args: { p_code: string }; Returns: Json }
       hex_friends: { Args: { p_name?: string }; Returns: Json }
-      hex_profile: { Args: never; Returns: Json }
+      hex_profile: { Args: Record<PropertyKey, never>; Returns: Json }
       hex_remove_friend: { Args: { p_id: string }; Returns: Json }
       hex_wins: { Args: { p_ids: string[] }; Returns: Json }
     }
